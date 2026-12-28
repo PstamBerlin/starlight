@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Starlight: a whole system for two-screen handhelds</title>
+<meta name="description" content="Starlight is not a frontend. It is the whole system for peter:001, a two-screen console in the making, and it already runs on the Anbernic RG DS Plus. See what works and what is planned.">
+<link rel="canonical" href="https://starlight.peterstam.eu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Starlight. Not a frontend.">
+<meta property="og:description" content="The whole system for peter:001. It already runs on the Anbernic RG DS Plus.">
+<meta property="og:url" content="https://starlight.peterstam.eu/">
+<meta property="og:image" content="https://starlight.peterstam.eu/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f0ff">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/Unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="springy.css">
+<link rel="stylesheet" href="site.css">
+<script>
+(function (d) { var s = null; try { s = localStorage.getItem('sky'); } catch (e) {}
+  d.classList.add('js'); d.dataset.sky = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); })(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Starlight, to the top"><img class="sp-mark" src="logo.svg" alt="" width="32" height="32"><span>Starlight</span></a>
+  <nav aria-label="Sections"><a href="#look">Look around</a><a href="#not">Not a frontend</a><a href="#plan">Plan</a><a href="#questions">Questions</a><a href="https://console.peterstam.eu/">peter:001</a></nav>
+  <div class="sky sp-seg" role="group" aria-label="Day or night"><span class="pill"></span><button type="button" data-sky="day" aria-pressed="false">Day</button><button type="button" data-sky="night" aria-pressed="false">Night</button></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <h1>Starlight</h1>
+    <p class="not">Not a frontend.</p>
+    <p class="lead">It's the whole system for <b>peter:001</b>, the two-screen console I'm building. The console isn't finished yet,
+      but Starlight already runs on the <b>Anbernic RG DS Plus</b>.</p>
+    <div class="cta"><a class="btn main sp-btn" href="#look">Look around</a><a class="btn sp-btn" href="#plan">See the plan</a></div>
+  </div>
+  <figure>
+    <img class="day" src="img/console.webp" alt="A see-through purple console with two screens. Starlight's bright home screen is on both." width="1100" height="928">
+    <img class="night" src="img/console-night.webp" alt="A see-through purple console with two screens. Starlight's dark home screen is on both." width="1100" height="928">
+    <figcaption>A computer picture. The real peter:001 isn't built yet.<br><a href="https://console.peterstam.eu/">See how I'm making the console</a></figcaption>
+  </figure>
+</section>
+
+<section class="sec sp-panel" id="look">
+  <h2>Look around</h2>
+  <p class="under">These are real pictures of Starlight. Pick a page, and try Day and Night at the top.</p>
+  <div class="viewer">
+    <div class="picks" role="group" aria-label="Pages of Starlight">
+      <button type="button" class="pick sp-card sp-arrive" data-page="home"><img class="sp-ico" src="img/i-home.webp" alt="" width="56" height="56">Home</button>
+      <button type="button" class="pick sp-card sp-arrive" data-page="widgets"><img class="sp-ico" src="img/i-widgets.webp" alt="" width="56" height="56">Widgets</button>
+      <button type="button" class="pick sp-card sp-arrive" data-page="starfolks"><img class="sp-ico" src="img/i-starfolks.webp" alt="" width="56" height="56">Starfolks</button>
+      <button type="button" class="pick sp-card sp-arrive" data-page="friends"><img class="sp-ico" src="img/i-friends.webp" alt="" width="56" height="56">Friends</button>
+      <button type="button" class="pick sp-card sp-arrive" data-page="dance"><img class="sp-ico" src="img/i-dance.webp" alt="" width="56" height="56">Media</button>
+      <button type="button" class="pick sp-card sp-arrive" data-page="badges"><img class="sp-ico" src="img/i-badges.webp" alt="" width="56" height="56">Achievements</button>
+    </div>
+    <div class="handheld"><img id="screens" src="img/home.webp" alt="" width="640" height="964"></div>
+    <div class="told">
+      <div aria-live="polite"><h3 id="name">Home</h3><p id="words"></p><p class="tag" id="tag" hidden>Still being tested</p></div>
+      <button type="button" class="btn sp-btn" id="sound" aria-pressed="false">Turn sound on</button>
+      <p class="small">You'll hear the home song. It gets quieter when a page opens, just like on the console.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sp-panel" id="not">
+  <h2 class="huge">Not a frontend.</h2>
+  <p class="under">A frontend is an app that shows your games nicely. It sits on top of somebody else's system. Starlight is what the
+    handheld starts when you switch it on.</p>
+  <div class="stacks">
+    <figure class="stack"><figcaption>A frontend</figcaption>
+      <ol><li class="ours">The frontend</li><li>Another system's settings, sleep, sound and Wi-Fi</li><li>Another system</li><li>The handheld</li></ol></figure>
+    <figure class="stack star"><figcaption>Starlight</figcaption>
+      <ol><li class="ours tall">Home screen, apps, settings, sleep, sound, Wi-Fi, updates and starting games</li><li>Linux, with a base from BananaOS</li><li>The handheld</li></ol></figure>
+  </div>
+  <p class="honest"><b>Is every part my own?</b> No. The base under Starlight comes from <a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a>,
+    and the emulators are made by other people. Everything you see in the menu is Starlight's own, and I'm replacing more pieces step by step.</p>
+</section>
+
+<section class="sec sp-panel" id="plan">
+  <h2>The plan</h2>
+  <p class="under">What you can use today, what I'm testing, and what comes later.</p>
+  <div class="plan">
+    <article class="now sp-arrive"><h3>Works now</h3><p class="where">On a real RG DS Plus</p>
+      <ul><li><b>Home screen</b> on both screens, by day and by night</li><li><b>Widgets</b> in three sizes</li>
+        <li><b>Starfolks</b>: make little people with hats, outfits and 64 dances</li><li><b>Media player</b> with a turning record, photos, videos and a voice recorder</li>
+        <li><b>Its own songs and sounds</b>, one for every app</li><li><b>Achievements</b> for playing, and for taking breaks</li>
+        <li><b>Six games I made</b>, already on it</li><li><b>DS, 3DS and older consoles</b>, for games you own</li></ul></article>
+    <article class="soon sp-arrive"><h3>Being tested</h3><p class="where">Works on my computer, next on the handheld</p>
+      <ul><li><b>Friends</b>: write and draw to each other. You become friends in the same room, and only friends can write.</li>
+        <li><b>Messages far away</b>: locked, so only your friend can open them. Off until you both turn it on.</li>
+        <li><b>A phone app</b>, so friends without a console can write too</li></ul></article>
+    <article class="later sp-arrive"><h3>Planned</h3><p class="where">Not built yet</p>
+      <ul><li><b>Meetwork</b>: two consoles pass each other and swap Starfolks</li><li><b>The plaza</b>, a place where everyone you met walks around</li>
+        <li><b>Faster 3DS games</b> with Starlight's own player</li><li><b>One menu for every console</b> that flies in over the frosted game</li>
+        <li><b>Its own DS player</b></li><li><b>Its own base</b> instead of BananaOS's</li><li><b>peter:001</b>, the console it's made for</li></ul></article>
+  </div>
+</section>
+
+<section class="sec sp-panel" id="where">
+  <h2>Where it runs</h2>
+  <dl class="runs">
+    <div class="sp-arrive"><dt>Anbernic RG DS Plus</dt><dd>Runs today. This is the handheld I test on.</dd></div>
+    <div class="sp-arrive"><dt>Anbernic RG DS</dt><dd>It has its own version, but nobody has tried it on a real one yet.</dd></div>
+    <div class="sp-arrive"><dt>peter:001</dt><dd>The console Starlight is made for. I'm still designing it. <a href="https://console.peterstam.eu/">See the console</a></dd></div>
+  </dl>
+</section>
+
+<section class="sec sp-panel" id="questions">
+  <h2>Questions</h2>
+  <details open><summary>Can I download it?</summary><p>Not yet. I want to test it more first. The code is already on <a href="https://github.com/PstamBerlin/aurora-os">GitHub</a>, still under its old name, Aurora OS.</p></details>
+  <details><summary>Does it come with games?</summary><p>Only the six I made myself. There are no other games, BIOS files or console keys on it, and I don't link to any.</p></details>
+  <details><summary>Who can write to me in Friends?</summary><p>Only people you became friends with in the same room, after you both checked the same six numbers. Strangers can't write to you, and there are no ads.</p></details>
+  <details><summary>What does it cost?</summary><p>Nothing. Starlight is free. Each part inside keeps its own licence.</p></details>
+</section>
+
+<section class="sec sp-panel thanks" id="thanks">
+  <h2>Thank you, BananaOS</h2>
+  <p>Starlight started from <a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a> by JorreFog and the Banana contributors, shared under the MIT licence.
+    Without them there would be no Starlight. It's my own independent version, so please send Starlight problems <a href="https://github.com/PstamBerlin/aurora-os/issues">to me</a>, not to them.</p>
+  <p>Thanks also to the people behind <a href="https://github.com/ievy3/Peel-3DS">Peel 3DS</a>, <a href="https://azahar-emu.org/">Azahar</a>,
+    <a href="https://melonds.kuribo64.net/">melonDS</a>, <a href="https://www.retroarch.com/">RetroArch</a>, <a href="https://rocknix.org/">ROCKNIX</a>,
+    the <a href="https://github.com/sgossner/VCSL">VCSL</a> instrument recordings, and the fonts Manrope and Unbounded.</p>
+</section>
+</main>
+
+<footer class="foot"><p>Starlight is made by Peter. Anbernic and the makers of the other consoles have nothing to do with it.</p>
+  <p><a href="https://github.com/PstamBerlin/aurora-os">Code and licences</a> <a href="https://console.peterstam.eu/">peter:001</a></p></footer>
+<script src="springy.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
