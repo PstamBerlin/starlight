@@ -2,136 +2,266 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Starlight: a whole system for two-screen handhelds</title>
-<meta name="description" content="Starlight is not a frontend. It is the whole system for peter:001, a two-screen console in the making, and it already runs on the Anbernic RG DS Plus. See what works and what is planned.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight: not a frontend</title>
+<meta name="description" content="Starlight is a whole system for handheld consoles with two screens, made by Peter. Home screen, apps, settings, sleep, sound, Wi-Fi, updates and starting games. Not a frontend.">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://starlight.peterstam.eu/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Starlight. Not a frontend.">
-<meta property="og:description" content="The whole system for peter:001. It already runs on the Anbernic RG DS Plus.">
+<meta property="og:description" content="A whole system for handheld consoles with two screens. Try it in your browser.">
 <meta property="og:url" content="https://starlight.peterstam.eu/">
 <meta property="og:image" content="https://starlight.peterstam.eu/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f0ff">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon-180.png" sizes="180x180" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" href="fonts/Unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="springy.css">
+<script>(function(){try{var t=localStorage.getItem('starlight-theme');if(t!=='day'&&t!=='night')t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="motion/springy.css">
 <link rel="stylesheet" href="site.css">
-<script>
-(function (d) { var s = null; try { s = localStorage.getItem('sky'); } catch (e) {}
-  d.classList.add('js'); d.dataset.sky = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); })(document.documentElement);
-</script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to the page</a>
-<header class="bar">
-  <a class="brand" href="#top" aria-label="Starlight, to the top"><img class="sp-mark" src="logo.svg" alt="" width="32" height="32"><span>Starlight</span></a>
-  <nav aria-label="Sections"><a href="#look">Look around</a><a href="#not">Not a frontend</a><a href="#plan">Plan</a><a href="#questions">Questions</a><a href="https://console.peterstam.eu/">peter:001</a></nav>
-  <div class="sky sp-seg" role="group" aria-label="Day or night"><span class="pill"></span><button type="button" data-sky="day" aria-pressed="false">Day</button><button type="button" data-sky="night" aria-pressed="false">Night</button></div>
+<body id="top">
+<a class="skip" href="#main">Skip to the text</a>
+
+<header class="top">
+  <a class="brand" href="#top">Starlight</a>
+  <nav aria-label="On this page">
+    <a href="#try">Try it</a>
+    <a href="#can">What it does</a>
+    <a href="#far">How far it is</a>
+    <a href="#runs">Where it runs</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <div class="switches">
+    <div class="sp-seg" id="theme-seg" role="group" aria-label="Day or night">
+      <span class="pill" aria-hidden="true"></span>
+      <button type="button" data-theme-choice="day" aria-pressed="false">Day</button>
+      <button type="button" data-theme-choice="night" aria-pressed="false">Night</button>
+    </div>
+    <button type="button" class="sp-btn sound" id="sound" role="switch" aria-checked="false">Sound off</button>
+  </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div>
-    <h1>Starlight</h1>
-    <p class="not">Not a frontend.</p>
-    <p class="lead">It's the whole system for <b>peter:001</b>, the two-screen console I'm building. The console isn't finished yet,
-      but Starlight already runs on the <b>Anbernic RG DS Plus</b>.</p>
-    <div class="cta"><a class="btn main sp-btn" href="#look">Look around</a><a class="btn sp-btn" href="#plan">See the plan</a></div>
+
+<section class="hero sp-panel in">
+  <div class="hero-text">
+    <p class="kicker sp-drip" style="--n:0">Starlight</p>
+    <h1 class="sp-drip" style="--n:1">Not a frontend.</h1>
+    <p class="lead sp-drip" style="--n:2">Starlight is a whole system for handheld consoles with two screens. I made it. It is the first thing the handheld starts when you switch it on: home screen, apps, settings, sleep, sound, Wi-Fi, updates and starting games.</p>
+    <p class="lead sp-drip" style="--n:3">A frontend is only an app that shows your games nicely on top of somebody else's system. Starlight is the system.</p>
+    <a class="sp-btn main-btn" href="#try">Try Starlight</a>
   </div>
-  <figure>
-    <img class="day" src="img/console.webp" alt="A see-through purple console with two screens. Starlight's bright home screen is on both." width="1100" height="928">
-    <img class="night" src="img/console-night.webp" alt="A see-through purple console with two screens. Starlight's dark home screen is on both." width="1100" height="928">
-    <figcaption>A computer picture. The real peter:001 isn't built yet.<br><a href="https://console.peterstam.eu/">See how I'm making the console</a></figcaption>
+  <figure class="hero-pic">
+    <img class="p-day" src="pictures/console.webp" alt="A computer picture, not a photo: the planned console peter:001, purple and with two screens, showing Starlight's home screen by day." width="1100" height="928">
+    <img class="p-night" src="pictures/console-night.webp" alt="A computer picture, not a photo: the planned console peter:001, purple and with two screens, showing Starlight's home screen by night." width="1100" height="928">
+    <img class="stuck s1 sp-arrive" style="--n:0" src="stickers/fox.webp" alt="" aria-hidden="true" width="240" height="240">
+    <img class="stuck s2 sp-arrive" style="--n:1" src="stickers/moon.webp" alt="" aria-hidden="true" width="240" height="240">
+    <img class="stuck s3 sp-arrive" style="--n:2" src="stickers/octopus.webp" alt="" aria-hidden="true" width="240" height="240">
+    <img class="stuck s4 sp-arrive" style="--n:3" src="stickers/rocket.webp" alt="" aria-hidden="true" width="240" height="240">
+    <figcaption>A computer picture, not a photo: the planned console peter:001 with Starlight on it.</figcaption>
   </figure>
 </section>
 
-<section class="sec sp-panel" id="look">
-  <h2>Look around</h2>
-  <p class="under">These are real pictures of Starlight. Pick a page, and try Day and Night at the top.</p>
-  <div class="viewer">
-    <div class="picks" role="group" aria-label="Pages of Starlight">
-      <button type="button" class="pick sp-card sp-arrive" data-page="home"><img class="sp-ico" src="img/i-home.webp" alt="" width="56" height="56">Home</button>
-      <button type="button" class="pick sp-card sp-arrive" data-page="widgets"><img class="sp-ico" src="img/i-widgets.webp" alt="" width="56" height="56">Widgets</button>
-      <button type="button" class="pick sp-card sp-arrive" data-page="starfolks"><img class="sp-ico" src="img/i-starfolks.webp" alt="" width="56" height="56">Starfolks</button>
-      <button type="button" class="pick sp-card sp-arrive" data-page="friends"><img class="sp-ico" src="img/i-friends.webp" alt="" width="56" height="56">Friends</button>
-      <button type="button" class="pick sp-card sp-arrive" data-page="dance"><img class="sp-ico" src="img/i-dance.webp" alt="" width="56" height="56">Media</button>
-      <button type="button" class="pick sp-card sp-arrive" data-page="badges"><img class="sp-ico" src="img/i-badges.webp" alt="" width="56" height="56">Achievements</button>
+<section class="sp-panel wrap" id="try" aria-labelledby="try-h">
+  <h2 class="sp-line" id="try-h">Try Starlight</h2>
+  <p class="intro sp-drip">This is a little Starlight that lives in this page. Choose a tile on the lower screen with the mouse, a finger or the arrow keys, then press A to open it and look at both screens. The other buttons work too: X makes the chosen tile bigger or smaller, and Y moves it.</p>
+
+  <div class="device sp-drip" id="device">
+    <div class="dev-screen up">
+      <div class="status"><span class="dot"></span><span id="dev-status">Home</span></div>
+      <div class="screen-fill" id="upper-home">
+        <div class="big" id="big"><img class="sp-ico" id="big-img" src="pictures/i-widgets.webp" alt=""></div>
+        <p class="tag" id="tag">Works now</p>
+        <p class="big-name" id="big-name">Widgets</p>
+        <p class="big-line" id="big-line">A clock, a calendar, music, a photo and your Starfolk: each one comes in three sizes.</p>
+      </div>
+      <div class="half half-top" id="page-top" hidden><img id="page-top-img" alt=""></div>
     </div>
-    <div class="handheld"><img id="screens" src="img/home.webp" alt="" width="640" height="964"></div>
-    <div class="told">
-      <div aria-live="polite"><h3 id="name">Home</h3><p id="words"></p><p class="tag" id="tag" hidden>Still being tested</p></div>
-      <button type="button" class="btn sp-btn" id="sound" aria-pressed="false">Turn sound on</button>
-      <p class="small">You'll hear the home song. It gets quieter when a page opens, just like on the console.</p>
+    <div class="dev-screen down">
+      <a class="homebtn" id="home-btn" href="#try" aria-label="Home"><img src="pictures/i-home.webp" alt="" width="26" height="26"></a>
+      <div class="screen-fill lower-fill">
+        <div class="grid" id="grid" aria-label="Games and apps on Starlight">
+          <a class="tile" href="#g-widgets" data-app="widgets" style="--i:0"><img class="sp-ico" src="pictures/i-widgets.webp" alt="" width="112" height="112"><span class="visually-hidden">Widgets</span></a>
+          <a class="tile" href="#g-starfolks" data-app="starfolks" style="--i:1"><img class="sp-ico" src="pictures/i-starfolks.webp" alt="" width="112" height="112"><span class="visually-hidden">Starfolks</span></a>
+          <a class="tile" href="#g-friends" data-app="friends" style="--i:2"><img class="sp-ico" src="pictures/i-friends.webp" alt="" width="112" height="112"><span class="visually-hidden">Friends</span></a>
+          <a class="tile" href="#g-badges" data-app="badges" style="--i:3"><img class="sp-ico" src="pictures/i-badges.webp" alt="" width="112" height="112"><span class="visually-hidden">Badges</span></a>
+          <a class="tile" href="#g-dance" data-app="dance" style="--i:4"><img class="sp-ico" src="pictures/i-dance.webp" alt="" width="112" height="112"><span class="visually-hidden">Media player</span></a>
+          <a class="tile" href="#g-stickers" data-app="stickers" style="--i:5"><img class="sp-ico" src="stickers/cat.webp" alt="" width="240" height="240"><span class="visually-hidden">Stickers</span></a>
+          <a class="tile" href="#g-plaza" data-app="plaza" style="--i:6"><img class="sp-ico" src="pictures/i-plaza.webp" alt="" width="240" height="240"><span class="visually-hidden">Plaza</span></a>
+          <a class="tile" href="#g-meetwork" data-app="meetwork" style="--i:7"><img class="sp-ico" src="pictures/i-meetwork.webp" alt="" width="240" height="240"><span class="visually-hidden">Meetwork</span></a>
+        </div>
+        <div class="half half-bottom" id="page-bottom" hidden><img id="page-bottom-img" alt=""></div>
+      </div>
     </div>
   </div>
-</section>
-
-<section class="sec sp-panel" id="not">
-  <h2 class="huge">Not a frontend.</h2>
-  <p class="under">A frontend is an app that shows your games nicely. It sits on top of somebody else's system. Starlight is what the
-    handheld starts when you switch it on.</p>
-  <div class="stacks">
-    <figure class="stack"><figcaption>A frontend</figcaption>
-      <ol><li class="ours">The frontend</li><li>Another system's settings, sleep, sound and Wi-Fi</li><li>Another system</li><li>The handheld</li></ol></figure>
-    <figure class="stack star"><figcaption>Starlight</figcaption>
-      <ol><li class="ours tall">Home screen, apps, settings, sleep, sound, Wi-Fi, updates and starting games</li><li>Linux, with a base from BananaOS</li><li>The handheld</li></ol></figure>
+  <div class="dev-btns">
+    <button type="button" class="pad x sp-btn" id="btn-x"><span class="letter" aria-hidden="true">X</span>Size</button>
+    <button type="button" class="pad y sp-btn" id="btn-y"><span class="letter" aria-hidden="true">Y</span>Move</button>
+    <button type="button" class="pad b sp-btn" id="btn-b"><span class="letter" aria-hidden="true">B</span>Back</button>
+    <button type="button" class="pad a sp-btn" id="btn-a"><span class="letter" aria-hidden="true">A</span><span id="btn-a-word">Open</span></button>
   </div>
-  <p class="honest"><b>Is every part my own?</b> No. The base under Starlight comes from <a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a>,
-    and the emulators are made by other people. Everything you see in the menu is Starlight's own, and I'm replacing more pieces step by step.</p>
+
+  <p class="help sp-drip">Keys: the arrow keys move from tile to tile, Enter opens, Escape or Backspace goes back.</p>
 </section>
 
-<section class="sec sp-panel" id="plan">
-  <h2>The plan</h2>
-  <p class="under">What you can use today, what I'm testing, and what comes later.</p>
-  <div class="plan">
-    <article class="now sp-arrive"><h3>Works now</h3><p class="where">On a real RG DS Plus</p>
-      <ul><li><b>Home screen</b> on both screens, by day and by night</li><li><b>Widgets</b> in three sizes</li>
-        <li><b>Starfolks</b>: make little people with hats, outfits and 64 dances</li><li><b>Media player</b> with a turning record, photos, videos and a voice recorder</li>
-        <li><b>Its own songs and sounds</b>, one for every app</li><li><b>Achievements</b> for playing, and for taking breaks</li>
-        <li><b>Six games I made</b>, already on it</li><li><b>DS, 3DS and older consoles</b>, for games you own</li></ul></article>
-    <article class="soon sp-arrive"><h3>Being tested</h3><p class="where">Works on my computer, next on the handheld</p>
-      <ul><li><b>Friends</b>: write and draw to each other. You become friends in the same room, and only friends can write.</li>
-        <li><b>Messages far away</b>: locked, so only your friend can open them. Off until you both turn it on.</li>
-        <li><b>A phone app</b>, so friends without a console can write too</li></ul></article>
-    <article class="later sp-arrive"><h3>Planned</h3><p class="where">Not built yet</p>
-      <ul><li><b>Meetwork</b>: two consoles pass each other and swap Starfolks</li><li><b>The plaza</b>, a place where everyone you met walks around</li>
-        <li><b>Faster 3DS games</b> with Starlight's own player</li><li><b>One menu for every console</b> that flies in over the frosted game</li>
-        <li><b>Its own DS player</b></li><li><b>Its own base</b> instead of BananaOS's</li><li><b>peter:001</b>, the console it's made for</li></ul></article>
+<section class="sp-panel wrap" id="can" aria-labelledby="can-h">
+  <h2 class="sp-line" id="can-h">What Starlight can do</h2>
+  <p class="intro sp-drip">All of this works now, on a real Anbernic RG DS Plus. The pictures are drawn by Starlight itself and change with day and night, like this page.</p>
+
+  <div class="cards">
+    <article class="card sp-arrive" id="g-home">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-home.webp" alt="" width="40" height="40">Home screen on both screens</h3>
+      <p>Games and apps sit below, and the one you chose stands big above, by day and by night. Tiles can be bigger or smaller, moved, or put in folders.</p>
+      <figure class="shot"><img class="p-day" src="pictures/home.webp" alt="Both screens of Starlight's home screen by day. Above: the chosen game, big, with its name. Below: games and apps as round tiles." width="640" height="964" loading="lazy"><img class="p-night" src="pictures/home-night.webp" alt="The same home screen by night, with dark screens." width="640" height="964" loading="lazy"></figure>
+    </article>
+    <article class="card sp-arrive" id="g-widgets">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-widgets.webp" alt="" width="40" height="40">Widgets</h3>
+      <p>A clock, a calendar, music, a photo and your Starfolk: each one comes in three sizes.</p>
+      <figure class="shot"><img class="p-day" src="pictures/widgets.webp" alt="Both screens with the widgets page. Above: a Starfolk says hello in a wide widget. Below: widgets for music, the day, a photo, a clock and your Starfolk, in small and wide sizes." width="640" height="964" loading="lazy"><img class="p-night" src="pictures/widgets-night.webp" alt="The same widgets page by night." width="640" height="964" loading="lazy"></figure>
+    </article>
+    <article class="card sp-arrive" id="g-starfolks">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-starfolks.webp" alt="" width="40" height="40">Starfolks</h3>
+      <p>Make little people with hats, outfits and 64 dances. Each new one gets one try at a rare move: 1 in 100 gets it and keeps it.</p>
+      <figure class="shot"><img class="p-day" src="pictures/starfolks.webp" alt="Both screens with the Starfolks page. Above: a Starfolk with the tag Main buddy. Below: a row of Starfolks to choose from, and Edit, Main, Copy and Delete buttons." width="640" height="964" loading="lazy"><img class="p-night" src="pictures/starfolks-night.webp" alt="The same Starfolks page by night." width="640" height="964" loading="lazy"></figure>
+    </article>
+    <article class="card sp-arrive" id="g-dance">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-dance.webp" alt="" width="40" height="40">Media player</h3>
+      <p>A turning record, photos, videos and a voice recorder. Starfolks dance to the music.</p>
+      <figure class="shot"><img class="p-day" src="pictures/dance.webp" alt="The media player by day. Above: a turning record with five Starfolks dancing under it. Below: a list of songs and buttons for music, photos, videos and voice." width="640" height="964" loading="lazy"><img class="p-night" src="pictures/dance-night.webp" alt="The same media player by night." width="640" height="964" loading="lazy"></figure>
+    </article>
+    <article class="card sp-arrive" id="g-badges">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-badges.webp" alt="" width="40" height="40">Songs, sounds and achievements</h3>
+      <p>Starlight has its own songs and sounds. There are 15 achievements; some are for stopping early or taking a day off.</p>
+      <figure class="shot"><img class="p-day" src="pictures/badges.webp" alt="The achievements page by day. Above: the achievement First game, for playing your first game. Below: round badges, six in colour and the rest still grey." width="640" height="964" loading="lazy"><img class="p-night" src="pictures/badges-night.webp" alt="The same achievements page by night." width="640" height="964" loading="lazy"></figure>
+    </article>
+    <article class="card sp-arrive" id="g-games">
+      <h3 class="sp-head">Six games of mine, and yours</h3>
+      <p>Six games I made myself are already on it:</p>
+      <ul class="games"><li><img src="games/little-one.png" alt="" width="128" height="128" loading="lazy">Little One</li><li><img src="games/little-one-2.png" alt="" width="128" height="128" loading="lazy">Little One 2</li><li><img src="games/moon-bloop.png" alt="" width="128" height="128" loading="lazy">Moon &amp; Bloop</li><li><img src="games/blocks.png" alt="" width="128" height="128" loading="lazy">Blocks</li><li><img src="games/blocks-3d.png" alt="" width="128" height="128" loading="lazy">Blocks 3D</li><li><img src="games/desk.png" alt="" width="128" height="128" loading="lazy">Desk</li></ul>
+      <p>Starlight also starts games you own for many older consoles and handhelds.</p>
+    </article>
   </div>
 </section>
 
-<section class="sec sp-panel" id="where">
-  <h2>Where it runs</h2>
-  <dl class="runs">
-    <div class="sp-arrive"><dt>Anbernic RG DS Plus</dt><dd>Runs today. This is the handheld I test on.</dd></div>
-    <div class="sp-arrive"><dt>Anbernic RG DS</dt><dd>It has its own version, but nobody has tried it on a real one yet.</dd></div>
-    <div class="sp-arrive"><dt>peter:001</dt><dd>The console Starlight is made for. I'm still designing it. <a href="https://console.peterstam.eu/">See the console</a></dd></div>
+<section class="sp-panel wrap" id="far" aria-labelledby="far-h">
+  <h2 class="sp-line" id="far-h">How far it is</h2>
+  <div class="board">
+    <div class="group sp-arrive">
+      <h3 class="state works">Works now</h3>
+      <p class="sub">On a real Anbernic RG DS Plus</p>
+      <ul class="plain">
+        <li><a href="#g-home">Home screen on both screens, by day and by night</a></li>
+        <li><a href="#g-widgets">Widgets in three sizes</a></li>
+        <li><a href="#g-starfolks">Starfolks with 64 dances</a></li>
+        <li><a href="#g-dance">Media player</a></li>
+        <li><a href="#g-badges">Its own songs and sounds, and 15 achievements</a></li>
+        <li><a href="#g-games">Six games I made myself, and starting games you own</a></li>
+      </ul>
+    </div>
+    <div class="group sp-arrive">
+      <h3 class="state test">Being tested</h3>
+      <p class="sub">Built, still being tried out</p>
+      <ul class="plain">
+        <li><a href="#g-friends">Friends</a></li>
+        <li><a href="#g-stickers">Stickers</a></li>
+        <li><a href="#g-plaza">The Plaza</a></li>
+        <li><a href="#g-meetwork">Meetwork</a></li>
+        <li><a href="#g-own">Your own colour, a wallpaper from your own photo, and Find a game</a></li>
+      </ul>
+    </div>
+    <div class="group sp-arrive">
+      <h3 class="state plan">Planned, not built yet</h3>
+      <ul class="plain">
+        <li>A walk mode for Meetwork, so it works from your bag.</li>
+        <li>Wrapped presents for new games.</li>
+        <li>A notifications page and a play diary.</li>
+        <li>Two players on two consoles.</li>
+        <li>Its own base instead of BananaOS's.</li>
+        <li>peter:001, the console it is made for.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cards tested">
+    <article class="card sp-arrive" id="g-friends">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-friends.webp" alt="" width="40" height="40">Friends</h3>
+      <p>Write and draw to people you know. You become friends in the same room, after you both checked the same six numbers. Nobody else can write to you.</p>
+      <p>Messages far away are locked, so that only your friend can open them, and off until you both turn it on. A phone app lets friends without a console write too.</p>
+      <figure class="shot"><img class="p-day" src="pictures/friends.webp" alt="The friends page by day. A chat with a friend: a drawn smiley, a message and two answers, with buttons to write, draw, call and go back." width="640" height="964" loading="lazy"><img class="p-night" src="pictures/friends-night.webp" alt="The same friends page by night." width="640" height="964" loading="lazy"></figure>
+    </article>
+    <article class="card sp-arrive" id="g-plaza">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-plaza.webp" alt="" width="40" height="40">The Plaza</h3>
+      <p>A square with a fountain. Your Starfolks and your friends' Starfolks take a walk there, wave and dance together.</p>
+      <figure class="shot"><img src="pictures/plaza-tile.webp" alt="The Plaza tile on the home screen. Above: a fountain and the words Where Starfolks meet and dance. Below: the tiles, with the Plaza tile chosen." width="640" height="964" loading="lazy"></figure>
+    </article>
+    <article class="card wide sp-arrive" id="g-stickers">
+      <h3 class="sp-head"><img class="sp-ico" src="stickers/cat.webp" alt="" width="40" height="40">Stickers</h3>
+      <p>There are 40 to earn by playing, never bought. Six are rare and shine like a rainbow. They come in four looks: Clear, Puffy, Mix and Badge.</p>
+      <p>Stick them on the home screen or on a Starfolk's card, or make your own from a Starfolk or a photo.</p>
+      <div class="strip" aria-hidden="true"><img src="stickers/cat.webp" alt=""><img src="stickers/frog.webp" alt=""><img src="stickers/fox.webp" alt=""><img src="stickers/penguin.webp" alt=""><img src="stickers/axolotl.webp" alt=""><img src="stickers/octopus.webp" alt=""><img src="stickers/bee.webp" alt=""><img src="stickers/rainbow.webp" alt=""></div>
+      <div class="duo"><figure class="shot"><img src="pictures/stickers.webp" alt="The stickers page. Above: the Cat sticker in a box. Below: a sheet of stickers and a button to stick one on." width="640" height="964" loading="lazy"></figure>
+      <figure class="shot"><img src="pictures/home-with-stickers.webp" alt="The home screen with stickers on it. A robot sticker stands big above, and stickers sit among the tiles below." width="640" height="964" loading="lazy"></figure></div>
+    </article>
+    <article class="card wide sp-arrive" id="g-own">
+      <h3 class="sp-head">Make it yours</h3>
+      <p>Your own colour, a wallpaper from your own photo, and Find a game: search, favourites, and a dice that picks one for you.</p>
+      <ul class="yours"><li><span class="dab" style="background:#1b66c9"></span>Blue</li><li><span class="dab" style="background:#0a7570"></span>Mint</li><li><span class="dab" style="background:#1f7836"></span>Green</li><li><span class="dab" style="background:#b05200"></span>Orange</li><li><span class="dab" style="background:#c02774"></span>Pink</li><li><span class="dab" style="background:#c42f3a"></span>Red</li><li><img src="pictures/i-find.webp" alt="" loading="lazy">Find a game</li><li><img src="pictures/i-dice.webp" alt="" loading="lazy">Dice</li></ul>
+    </article>
+    <article class="card wide sp-arrive" id="g-meetwork">
+      <h3 class="sp-head"><img class="sp-ico" src="pictures/i-meetwork.webp" alt="" width="40" height="40">Meetwork</h3>
+      <p>Two consoles pass each other and their Starfolks visit each other, by Bluetooth. A visitor brings a greeting from a list of 40, a dance, and one of 16 pieces of a big picture.</p>
+      <p>Strangers never get names or words of yours, and nothing says when or where you met. Meetwork is off until you turn it on.</p>
+      <p><strong>The visit itself has not been tried between two real consoles yet.</strong></p>
+      <div class="trio">
+        <figure><img class="sp-thumb" src="pictures/meetwork-waiting.webp" alt="Meetwork at the gate. Above: Starfolks wait at a gate with a star on top. Below: a list with your greeting, your dance and your favourite game, and Meetwork turned on." width="640" height="964" loading="lazy"><figcaption>Visitors are waiting</figcaption></figure>
+        <figure><img class="sp-thumb" src="pictures/meetwork-greeting.webp" alt="A visitor at the gate asks: shall we dance? Below: the visitor's face, with the words From another Starlight, and buttons to go on or go back." width="640" height="964" loading="lazy"><figcaption>A greeting</figcaption></figure>
+        <figure><img class="sp-thumb" src="pictures/meetwork-present.webp" alt="A visitor at the gate says: I brought you a piece of a picture! Below: the visitor's face, with the words A present for you." width="640" height="964" loading="lazy"><figcaption>A present</figcaption></figure>
+      </div>
+      <p class="small">The five big pictures that the pieces come from:</p>
+      <div class="strip five">
+        <img src="pictures/whole-jungle-treehouse.webp" alt="A tree house in a jungle." width="480" height="720" loading="lazy">
+        <img src="pictures/whole-lantern-night.webp" alt="A night with lanterns." width="480" height="720" loading="lazy">
+        <img src="pictures/whole-snowy-village.webp" alt="A village in the snow." width="480" height="720" loading="lazy">
+        <img src="pictures/whole-space-station.webp" alt="A space station." width="480" height="720" loading="lazy">
+        <img src="pictures/whole-underwater-city.webp" alt="A city under water." width="480" height="720" loading="lazy">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sp-panel wrap" id="runs" aria-labelledby="runs-h">
+  <h2 class="sp-line" id="runs-h">Where it runs</h2>
+  <div class="cards three">
+    <div class="card sp-arrive"><h3>Anbernic RG DS Plus</h3><p>This is the one Starlight runs on today, and the one I test it on.</p></div>
+    <div class="card sp-arrive"><h3>Anbernic RG DS</h3><p>Later. Nobody has tried Starlight on a real one yet.</p></div>
+    <div class="card sp-arrive"><h3>peter:001</h3><p>My own console, still being designed. Starlight is made for it. <a href="https://console.peterstam.eu/">Look at the console</a>.</p></div>
+  </div>
+</section>
+
+<section class="sp-panel wrap" id="questions" aria-labelledby="q-h">
+  <h2 class="sp-line" id="q-h">Questions</h2>
+  <dl class="faq">
+    <div class="sp-drip"><dt>Can I download it?</dt><dd>Not yet. It needs more testing first. The code is on GitHub under its old name, Aurora OS: <a href="https://github.com/PstamBerlin/aurora-os">github.com/PstamBerlin/aurora-os</a>.</dd></div>
+    <div class="sp-drip"><dt>Which games are on it?</dt><dd>Only the six I made myself. There are no other games, BIOS files or keys on it, and no links to any.</dd></div>
+    <div class="sp-drip"><dt>Who can write to me?</dt><dd>Only people you became friends with: in the same room, after you both checked the same six numbers. Strangers on Meetwork never get your name or your words.</dd></div>
+    <div class="sp-drip"><dt>What does it cost?</dt><dd>Starlight is free. Each part inside keeps its own licence.</dd></div>
   </dl>
 </section>
 
-<section class="sec sp-panel" id="questions">
-  <h2>Questions</h2>
-  <details open><summary>Can I download it?</summary><p>Not yet. I want to test it more first. The code is already on <a href="https://github.com/PstamBerlin/aurora-os">GitHub</a>, still under its old name, Aurora OS.</p></details>
-  <details><summary>Does it come with games?</summary><p>Only the six I made myself. There are no other games, BIOS files or console keys on it, and I don't link to any.</p></details>
-  <details><summary>Who can write to me in Friends?</summary><p>Only people you became friends with in the same room, after you both checked the same six numbers. Strangers can't write to you, and there are no ads.</p></details>
-  <details><summary>What does it cost?</summary><p>Nothing. Starlight is free. Each part inside keeps its own licence.</p></details>
+<section class="sp-panel wrap thanks" id="thanks" aria-labelledby="th-h">
+  <h2 class="sp-line" id="th-h">What is whose</h2>
+  <p class="sp-drip">The base comes from <a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a>, by JorreFog and the Banana contributors, under the MIT licence. The emulators are made by other people. Everything you see in the menu is Starlight's own.</p>
+  <p class="sp-drip">Thank you, BananaOS. Problems with Starlight come to me, Peter, not to them.</p>
 </section>
 
-<section class="sec sp-panel thanks" id="thanks">
-  <h2>Thank you, BananaOS</h2>
-  <p>Starlight started from <a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a> by JorreFog and the Banana contributors, shared under the MIT licence.
-    Without them there would be no Starlight. It's my own independent version, so please send Starlight problems <a href="https://github.com/PstamBerlin/aurora-os/issues">to me</a>, not to them.</p>
-  <p>Thanks also to the people behind <a href="https://github.com/ievy3/Peel-3DS">Peel 3DS</a>, <a href="https://azahar-emu.org/">Azahar</a>,
-    <a href="https://melonds.kuribo64.net/">melonDS</a>, <a href="https://www.retroarch.com/">RetroArch</a>, <a href="https://rocknix.org/">ROCKNIX</a>,
-    the <a href="https://github.com/sgossner/VCSL">VCSL</a> instrument recordings, and the fonts Manrope and Unbounded.</p>
-</section>
 </main>
 
-<footer class="foot"><p>Starlight is made by Peter. Anbernic and the makers of the other consoles have nothing to do with it.</p>
-  <p><a href="https://github.com/PstamBerlin/aurora-os">Code and licences</a> <a href="https://console.peterstam.eu/">peter:001</a></p></footer>
-<script src="springy.js"></script>
-<script src="site.js"></script>
+<footer class="wrap">
+  <p>Starlight is made by Peter. Anbernic has nothing to do with it.</p>
+  <p>Fonts under the SIL Open Font License. Sounds played with recordings from the Versilian Community Sample Library (CC0).</p>
+</footer>
+
+<script src="motion/springy.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
